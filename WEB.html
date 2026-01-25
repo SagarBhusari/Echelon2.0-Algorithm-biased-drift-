@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriftSafe | Fairness Monitoring</title>
+
+<style>
+:root {
+    --bg: #ffffff;
+    --panel: #f8f9fa;
+    --card: #ffffff;
+    --border: #e9ecef;
+    --text: #212529;
+    --muted: #6c757d;
+    --accent: #007bff;
+    --hover: #0056b3;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px var(--shadow);
+}
+
+.nav-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ===== LANDING PAGE ===== */
+.landing {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 80px;
+    background: var(--bg);
+}
+
+.landing-content {
+    max-width: 1200px;
+    text-align: center;
+}
+
+.landing h1 {
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+.landing h1 .greeting {
+    color: var(--accent);
+    font-size: 36px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.landing h1 .title {
+    color: var(--text);
+    display: block;
+}
+
+.landing .subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.landing .question {
+    font-size: 24px;
+    color: var(--text);
+    margin: 50px 0 30px;
+    font-weight: 500;
+}
+
+.landing .question span {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* FACTORS GRID */
+.factors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 50px 0;
+}
+
+.factor-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: box-shadow 0.3s ease;
+}
+
+.factor-card:hover {
+    box-shadow: 0 4px 16px var(--shadow);
+}
+
+.factor-card .icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: var(--accent);
+}
+
+.factor-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+.factor-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* CTA BUTTON */
+.cta {
+    display: inline-block;
+    margin-top: 50px;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.cta:hover {
+    background: var(--hover);
+}
+
+/* SOLUTION TEXT */
+.solution {
+    margin-top: 40px;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+
+.solution strong {
+    color: var(--text);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 40px 30px;
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+    margin-top: 80px;
+    background: var(--panel);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .nav {
+        padding: 15px 20px;
+    }
+    
+    .nav-links {
+        gap: 15px;
+        font-size: 12px;
+    }
+    
+    .landing h1 {
+        font-size: 32px;
+    }
+    
+    .landing h1 .greeting {
+        font-size: 24px;
+    }
+    
+    .landing .subtitle {
+        font-size: 16px;
+    }
+    
+    .landing .question {
+        font-size: 20px;
+    }
+    
+    .factors {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .factor-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+    <div class="nav-logo">DriftSafe</div>
+    <div class="nav-links">
+        <a href="#landing" onclick="document.getElementById('landing').scrollIntoView({behavior: 'smooth'}); return false;">Home</a>
+        <a href="#" onclick="scrollToInfo(); return false;">System</a>
+    </div>
+</nav>
+
+<!-- LANDING SECTION -->
+<section class="landing" id="landing">
+    <div class="landing-content">
+        <h1>
+            <span class="greeting">Hello Manager</span>
+            <span class="title">Welcome to DriftSafe</span>
+        </h1>
+        
+        <p class="subtitle">
+            Your loan approval model was fair at deployment. But what happens when real-world data shifts? 
+            Economic changes, demographic evolution, and credit behavior patterns can silently introduce bias 
+            into your system—even when your model logic never changes.
+        </p>
+        
+        <h2 class="question">
+            How does an <span>algorithm become unfair</span> over time?
+        </h2>
+        
+        <div class="factors">
+            <div class="factor-card">
+                <div class="icon">📊</div>
+                <h3>Data Distribution Shifts</h3>
+                <p>Applicant demographics and financial profiles change over time. What was balanced at T0 may become skewed at T1, T2, and beyond.</p>
+            </div>
+            
+            <div class="factor-card">
+                <div class="icon">💰</div>
+                <h3>Economic Volatility</h3>
+                <p>Market shocks, recessions, and policy changes alter income patterns, debt levels, and credit behaviors across different groups.</p>
+            </div>
+            
+            <div class="factor-card">
+                <div class="icon">📈</div>
+                <h3>Credit Score Evolution</h3>
+                <p>Credit scoring methodologies and consumer credit behaviors evolve, creating new patterns that your static model wasn't trained on.</p>
+            </div>
+            
+            <div class="factor-card">
+                <div class="icon">👥</div>
+                <h3>Demographic Changes</h3>
+                <p>Population shifts, migration patterns, and generational differences create new applicant pools with different characteristics.</p>
+            </div>
+            
+            <div class="factor-card">
+                <div class="icon">⚖️</div>
+                <h3>Static Decision Logic</h3>
+                <p>Your model's thresholds remain frozen while the world changes around it, causing fairness metrics to degrade silently.</p>
+            </div>
+            
+            <div class="factor-card">
+                <div class="icon">🚨</div>
+                <h3>Silent Bias Emergence</h3>
+                <p>Without continuous monitoring, approval rate gaps and disparate impact can grow undetected, violating regulatory compliance.</p>
+            </div>
+        </div>
+        
+        <p class="solution">
+            <strong>Here's the solution:</strong> Our fairness monitoring system tracks approval rates, approval gaps, 
+            and disparate impact across sensitive attributes (age, income, credit score) over multiple time windows. 
+            It automatically alerts you when fairness thresholds are breached, showing exactly how bias emerges from data drift.
+        </p>
+        
+        <a href="dashboard.html" class="cta">
+            DIVE IN
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    DriftSafe: Algorithmic Bias Drift & Fairness Monitoring System<br>
+    <span style="font-size: 12px; margin-top: 10px; display: block;">Continuous monitoring for responsible AI in financial services</span>
+</footer>
+
+</body>
+</html>
